@@ -1,0 +1,30 @@
+# Build outputs and downloaded upstream binaries
+/dist/
+/vendor/
+/source-package/
+/*.zip
+/*.exe
+
+# Local tests and credentials
+/qa-profile/
+/验证 解压/
+/*.pid
+/*-verification.json
+/self-test.json
+/extracted-app-self-test.json
+__pycache__/
+*.pyc
+*.log
+*.tmp
+device.json
+device-import.json
+last-device.json
+proxy-lease.json
+capture-status.json
+*.pem
+*.p12
+*.key
+*.mitm
+.env
+.venv/
+.vs/
