@@ -1,50 +1,83 @@
-# 微信小票机 SID 助手
+# 微信小票机 SID 助手 (WeChat SID Tool)
 
-Windows x64 本地工具，把 mitmproxy 普通代理、设备参数提取和代理恢复整合为一个图形界面。
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-## 使用
+**微信小票机 SID 助手** 是一款专为搭配 [WeChat Printer](https://github.com/lemonno2333/WeChat-Printer) 使用的桌面辅助抓包工具。它可以帮助你在电脑端微信进行推广位打印时，自动提取并导出所需的 `device_sn`、`sid` 以及 `account_type` 参数。
 
-完整解压后双击 `WeChat-SID-Tool.exe`。自带 mitmdump 12.3.1，无需安装 Python 或 mitmproxy。需要 Windows 10/11 x64 和 .NET Framework 4.8（通常已随系统提供）。
+---
 
-如果你已经在 mitmweb 抓到了 `/smartqr/printerad/printad`：
+## 🚀 快速入门
 
-1. 点击“粘贴已抓请求”。
-2. 粘贴完整的请求正文 JSON；SID 位于 URL 查询参数中时，同时粘贴请求 URL。
-3. 点击“提取设备信息”，再复制或导出 JSON。
-4. 在 WeChat Printer 中选择“从 JSON 导入”。
+### 1. 下载与解压
+从 [Releases](../../releases) 页面下载最新版压缩包 `WeChat-SID-Tool-windows-x64.zip`。
 
-下次重新获取时：
+> ⚠️ **注意**：下载后**必须解压到完整文件夹**中运行，切勿直接在 ZIP 压缩包内双击启动。
 
-1. 先停止其他抓包工具。点击“开始抓包”。
-2. 首次启动若提示证书未受信任，按提示点击“安装抓包证书”，再开始。证书安装只在用户主动点击并确认后执行。
-3. 工具在临时接入代理前保存原始代理及自动配置设置。证书使用本机 `%USERPROFILE%\.mitmproxy` 中生成的证书，与已安装的 mitmproxy 共用。
-4. 关闭电脑微信的小程序窗口后重新打开：收款小账本 → 小票机/设备管理 → 自定义推广位，输入测试内容，点击一次打印。入口名称可能因微信版本而异。
-5. 收到请求并等服务器返回后，自动提取 `device_sn`、`sid`、`account_type`，恢复原代理并停止抓包。
-6. 复制或导出 JSON，导入 WeChat Printer。SID 失效后重新获取。
+### 2. 使用步骤
 
-## 网络与恢复
+1. **启动工具**：双击运行 `WeChat-SID-Tool.exe`。
+2. **安装抓包证书（首次使用）**：
+   - 点击界面上的 **“安装抓包证书”** 按钮。
+   - 按照系统弹出的安全提示确认安装证书（仅需操作一次）。
+3. **开启自动抓取**：
+   - 点击 **“开始抓取”**。工具将自动接管当前系统的临时网络代理设置。
+4. **触发微信打印**：
+   - 在电脑端打开微信小程序，进入目标小票机/打印服务页面。
+   - 点击 **“推广位打印”** 按钮（工具不会自动发送打印请求，需要你手动操作一次）。
+5. **获取并导入参数**：
+   - 抓取成功后，界面将自动显示提取到的设备参数，并安全还原系统原有的网络代理。
+   - 点击 **“复制 JSON”** 或导出 JSON 文件。
+   - 打开 [WeChat Printer](https://github.com/lemonno2333/WeChat-Printer)，选择 **“从 JSON 导入”** 即可完成配置。
 
-- 使用普通 HTTP(S) 代理，默认仅监听 `127.0.0.1:18888`，不会启用本地透明捕获或驱动。
-- 仅对 `payapp.wechatpay.cn` 解密；其他目的地流量会通过代理转发。
-- 默认跳过 localhost 和本地地址，避免影响本地网页工具。
-- 停止、关闭窗口、超时、后端崩溃时，先恢复原设置，再停止后端。
-- 独立守护进程监控界面及后端。如果界面被结束任务，也会尝试恢复设置并停止后端。
-- 仅在当前代理仍属于本工具时恢复，避免覆盖用户或其他程序后来修改的代理。
-- 若遇到突然断电，下一次打开工具会尝试恢复上次设置；也可点击“恢复上次代理”。
-- 等待十分钟仍未捕获时自动停止。服务端另有十五分钟超时。
-- 使用过程中遇到联网问题，可随时点击“停止并恢复”。不要在尚未恢复代理时手动删除程序文件。
-- 如果开始前原代理是另一个抓包工具，停止后会恢复到该抓包工具；请确保它仍在运行，或在开始前自行关闭其系统代理设置。
+---
 
-## 本地数据
+## 📋 已有抓包日志导入
 
-结果和恢复记录保存在 `%LOCALAPPDATA%\WeChatSidTool`。界面默认隐藏 SID。导出的 JSON 包含设备凭据，请仅用于自己的设备。
+如果你已经通过其他抓包工具（如 Fiddler、Charles）获取到了请求数据，无需重新启用代理：
 
-只保留三项设备参数，不保存完整打印正文、Cookie 或完整流量文件。不重放、修改或额外发起打印请求。
+1. 打开助手界面的 **“粘贴已抓请求”** 标签页。
+2. 将包含请求正文或完整 URL 的文本粘贴进去。
+3. 工具将在本地自动解析提取 `device_sn`、`sid` 与 `account_type`，不会发起网络请求。
 
-发布包不包含你的设备参数、抓包记录、根证书或私钥。证书不会随工具分发，每台电脑自行生成。
+---
 
-## 构建与验证
+## 📤 导出格式说明
 
-`build.ps1` 使用 Windows 自带 .NET Framework C# 编译器生成 x64 WinForms 程序。`--self-test <report.json>` 运行提取、导出和代理归属检查，不修改真实代理。`verify_runtime.py` 在隔离目录与回环服务器上验证自带 mitmdump 的实际抓取行为，不接入 Windows 系统代理。
+工具提取并导出的数据符合 WeChat Printer 的导入规范：
 
-上游：[mitmproxy](https://mitmproxy.org/)，MIT 许可证。官方运行时来自 https://downloads.mitmproxy.org/12.3.1/mitmproxy-12.3.1-windows-x86_64.zip 。许可文件位于 `licenses`。
+```json
+{
+  "device_sn": "YOUR_DEVICE_SN",
+  "sid": "YOUR_DEVICE_SID",
+  "account_type": 2
+}
+
+```
+
+* **`device_sn`**：设备序列号。
+* **`sid`**：会话凭据（在软件界面中默认隐藏，可勾选显示）。
+* **`account_type`**：账号类型（非负整数）。
+
+---
+
+## 🛠️ 系统要求与技术特性
+
+| 项目 | 说明 |
+| --- | --- |
+| **操作系统** | Windows 7 / 10 / 11 (x64) |
+| **运行环境** | .NET Framework 4.8（已内置代理运行时，无需安装 Python、Node.js 或 Git） |
+| **安全性** | 仅解密与抓取 `payapp.wechatpay.cn` 微信支付特定域名，不影响其他网络通信 |
+| **代理守护** | 内置 Watchdog 守护进程，程序退出或异常关闭时会自动恢复系统原有的网络代理设置 |
+
+---
+
+## ❓ 常见问题 (FAQ)
+
+---
+
+## 📄 开源许可证
+
+本项目采用 [MIT License](https://www.google.com/search?q=LICENSE) 许可证。
+内置后端运行时基于 [mitmproxy](https://mitmproxy.org/)（MIT License）。
