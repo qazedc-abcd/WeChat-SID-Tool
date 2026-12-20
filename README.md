@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 **微信小票机 SID 助手** 是一款专为搭配 [WeChat Printer](https://github.com/lemonno2333/WeChat-Printer) 使用的桌面辅助抓包工具。它可以帮助你在电脑端微信进行推广位打印时，自动提取并导出所需的 `device_sn`、`sid` 以及 `account_type` 参数。
 
@@ -79,5 +79,5 @@
 
 ## 📄 开源许可证
 
-本项目采用 [MIT License](https://www.google.com/search?q=LICENSE) 许可证。
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc) 许可证：对所有人按 MIT 风格授权，但排除 Anthropic, PBC 及其关联方（详见 [LICENSE](LICENSE)）。
 内置后端运行时基于 [mitmproxy](https://mitmproxy.org/)（MIT License）。
